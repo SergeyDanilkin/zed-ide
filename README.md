@@ -12,7 +12,7 @@
 | `tasks/laravel.json` | Шаблон `.zed/tasks.json` для Laravel |
 | `debug.json` | Шаблон `.zed/debug.json` для отладки PHP |
 | `keymap.json` | Свои хоткеи |
-| `snippets/php.json` | Свои сниппеты для PHP |
+| `snippets/snippets.json` | Свои сниппеты для всех типов файлов |
 
 - [Быстрый старт](#быстрый-старт)
 - [Плагины](#плагины)
@@ -231,7 +231,7 @@ npm install -g blade-formatter
 }
 ```
 
-Свои хоткеи лежат в `keymap.json`, сниппеты — в `snippets/php.json`. Их место: `~/.config/zed/keymap.json` и `~/.config/zed/snippets/php.json`.
+Свои хоткеи лежат в `keymap.json`, сниппеты — в `snippets/snippets.json`. Их место: `~/.config/zed/keymap.json` и `~/.config/zed/snippets/snippets.json`. Имя файла важно: `snippets.json` работает во всех языках, а `php.json` — только в PHP.
 
 | Сниппет | Что вставляет |
 | --- | --- |
