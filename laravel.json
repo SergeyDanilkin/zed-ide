@@ -1,46 +1,62 @@
+// Шаблон .zed/settings.json для проекта на Laravel
 {
+    // MCP-сервер Laravel Boost. Нужен пакет laravel/boost, без него блок удалить
+    "context_servers": {
+        "laravel-boost": {
+            "command": "php",
+            "args": ["artisan", "boost:mcp"],
+        },
+    },
+
+    "languages": {
+        "PHP": {
+            "format_on_save": "on",
+            // Zed передаёт код через stdin и ждёт результат в stdout,
+            // поэтому нужен именно --stdin-filename
+            "formatter": {
+                "external": {
+                    "command": "./vendor/bin/pint",
+                    "arguments": ["--stdin-filename={buffer_path}"],
+                },
+            },
+        },
+    },
+
+    // Скрыто из дерева и поиска. Список заменяет глобальный, а не дополняет его
+    "file_scan_exclusions": [
+        "**/.git",
+        "**/.svn",
+        "**/.hg",
+        "**/CVS",
+        "**/.DS_Store",
+        "**/Thumbs.db",
+        "**/node_modules",
+        "**/vendor",
+        "**/storage",
+        "**/bootstrap/cache",
+        "**/public/build",
+        "**/_ide_helper.php",
+    ],
+
     "lsp": {
         "intelephense": {
             "settings": {
+                "environment": {
+                    // Минимальная версия PHP из composer.json
+                    "phpVersion": "8.3.0",
+                },
                 "files": {
-                    "associations": [
-                        "**/*.php",
-                        "_ide_helper.php",
-                        "_ide_helper_models.php",
-                        "_ide_helper_custom.php",
-                        ".phpstorm.meta.php"
-                    ],
+                    // vendor и _ide_helper*.php индексируются, хотя скрыты из дерева
                     "exclude": [
                         "**/.git/**",
                         "**/node_modules/**",
-                        "**/storage/framework/cache/**",
-                        "**/storage/framework/sessions/**",
-                        "**/storage/framework/views/**",
+                        "**/storage/framework/**",
                         "**/storage/logs/**",
                         "**/bootstrap/cache/**",
-                        "**/vendor/**/{Tests,tests}/**"
-                    ]
+                        "**/vendor/**/{Tests,tests}/**",
+                    ],
                 },
-                "environment": {
-                    "phpVersion": "8.3.0",
-                    "includePaths": []
-                },
-                "diagnostics": {
-                    "undefinedSymbols": true,
-                    "undefinedFunctions": true,
-                    "undefinedConstants": true,
-                    "undefinedTypes": true
-                }
-            }
-        }
+            },
+        },
     },
-    "file_scan_exclusions": [
-        "**/.git",
-        "**/node_modules",
-        "**/storage/framework/cache",
-        "**/storage/framework/sessions",
-        "**/storage/framework/views",
-        "**/storage/logs",
-        "**/bootstrap/cache"
-    ]
 }

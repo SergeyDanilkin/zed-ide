@@ -1,54 +1,96 @@
+// Шаблон .zed/settings.json для проекта на 1С-Битрикс
 {
+    // Легаси-код: не переформатировать файлы при сохранении, чтобы не засорять диффы
+    "format_on_save": "off",
+    "remove_trailing_whitespace_on_save": false,
+    "ensure_final_newline_on_save": false,
+
+    // format_on_save продублирован по языкам: в глобальных настройках он включён
+    // именно на уровне языков, а это приоритетнее общего значения выше
+    "languages": {
+        "PHP": {
+            "format_on_save": "off",
+            "hard_tabs": true,
+            "tab_size": 4,
+        },
+        "JavaScript": {
+            "format_on_save": "off",
+            "hard_tabs": true,
+            "tab_size": 4,
+        },
+        "HTML": { "format_on_save": "off" },
+        "CSS": { "format_on_save": "off" },
+        "SCSS": { "format_on_save": "off" },
+    },
+
+    // Скрыто из дерева и поиска. Список заменяет глобальный, а не дополняет его.
+    // Модули и компоненты ядра оставлены видимыми
+    "file_scan_exclusions": [
+        "**/.git",
+        "**/.svn",
+        "**/.hg",
+        "**/CVS",
+        "**/.DS_Store",
+        "**/Thumbs.db",
+        "**/node_modules",
+        "upload",
+        "webstat",
+        "log.txt",
+        "bitrix/backup",
+        "bitrix/blocks",
+        "bitrix/cache",
+        "bitrix/managed_cache",
+        "bitrix/stack_cache",
+        "bitrix/html_pages",
+        "bitrix/fonts",
+        "bitrix/images",
+        "bitrix/js",
+        "bitrix/sounds",
+        "bitrix/wizards",
+    ],
+
+    // Глобальный список плюс лицензионный ключ
+    "private_files": [
+        "**/.env*",
+        "**/.settings.php",
+        "**/dbconn.php",
+        "**/*.pem",
+        "**/*.key",
+        "**/license_key.php",
+    ],
+
     "lsp": {
         "intelephense": {
             "settings": {
+                "environment": {
+                    // Версия локального php-fpm
+                    "phpVersion": "8.5.0",
+                },
                 "files": {
-                    "associations": [
-                        "**/*.php",
-                        "**/*.php.default",
-                        "**/.description.php",
-                        "**/.parameters.php"
-                    ],
+                    // Ядро индексируется (CIBlockElement, Bitrix\Main\* и т.д.),
+                    // исключены кеш, языковые файлы и дубли из дистрибутивов модулей
                     "exclude": [
                         "**/.git/**",
+                        "**/.svn/**",
+                        "**/.hg/**",
+                        "**/CVS/**",
+                        "**/.DS_Store/**",
                         "**/node_modules/**",
+                        "**/upload/**",
+                        "**/bitrix/backup/**",
+                        "**/bitrix/blocks/**",
                         "**/bitrix/cache/**",
-                        "**/bitrix/components/**",
                         "**/bitrix/managed_cache/**",
                         "**/bitrix/stack_cache/**",
-                        "**/bitrix/local_cache/**",
-                        "**/bitrix/backup/**",
-                        "**/bitrix/tmp/**",
-                        "**/upload/**",
-                        "**/bitrix/modules/**/install/**",
-                        "**/bitrix/modules/**/lang/**",
-                        "**/bitrix/admin/**",
+                        "**/bitrix/html_pages/**",
                         "**/bitrix/js/**",
-                        "**/bitrix/css/**",
-                        "**/bitrix/images/**"
-                    ]
+                        "**/bitrix/wizards/**",
+                        "**/bitrix/modules/*/install/**",
+                        "**/bitrix/modules/*/lang/**",
+                        "**/bitrix/components/**/lang/**",
+                    ],
                 },
-                "environment": {
-                    "phpVersion": "8.1.0",
-                    "includePaths": [
-                        "/home/sergey/projects/bitrix_source/bitrix/modules/"
-                    ]
-                },
-                "diagnostics": {
-                    "undefinedSymbols": false,
-                    "undefinedFunctions": false,
-                    "undefinedConstants": false,
-                    "undefinedTypes": false
-                }
-            }
-        }
+            },
+        },
     },
-    "file_scan_exclusions": [
-        "**/bitrix/cache",
-        "**/bitrix/managed_cache",
-        "**/upload",
-        "**/bitrix/backup",
-        "**/.git",
-        "**/node_modules"
-    ]
 }

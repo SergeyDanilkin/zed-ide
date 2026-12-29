@@ -1,0 +1,9 @@
+// Шаблон .zed/debug.json для PHP-проектов (1С-Битрикс и Laravel)
+[
+    {
+        "label": "PHP: слушать Xdebug",
+        "adapter": "Xdebug",
+        "request": "launch",
+        "port": 9003,
+    },
+]

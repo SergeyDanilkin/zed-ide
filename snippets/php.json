@@ -1,0 +1,55 @@
+{
+  "printr": {
+    "prefix": "printr",
+    "body": "echo '<pre>';\nprint_r(${0});\necho '</pre>';"
+  },
+  "PHP Tag": {
+    "prefix": "<?",
+    "body": "<?php\n\t$0\n?>",
+    "description": "Open PHP tag"
+  },
+  "PHP Echo": {
+    "prefix": "<?=",
+    "body": "<?= $0 ?>",
+    "description": "PHP Short Echo tag"
+  },
+  "b_eob": {
+    "prefix": "b_eob",
+    "body": [
+      "\\$res = CIBlockElement::GetList(['SORT' => 'ASC'], ['IBLOCK_ID' => $0, 'ACTIVE' => 'Y'], false, false);",
+      "while (\\$ob = \\$res->GetNextElement()) {",
+      "\t\\$arFields = \\$ob->GetFields();",
+      "\t\\$arFields['PROPERTIES'] = \\$ob->GetProperties();",
+      "}"
+    ],
+    "description": "Битрикс: выборка элементов инфоблока с полями и свойствами"
+  },
+  "b_prolog": {
+    "prefix": "b_prolog",
+    "body": [
+      "require_once \\$_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';"
+    ],
+    "description": "Битрикс: подключить ядро без шаблона"
+  },
+  "b_setproperty": {
+    "prefix": "b_setproperty",
+    "body": [
+      "CIBlockElement::SetPropertyValuesEx(\\$ELEMENT_ID, false, [\\$PROPERTY_CODE => \\$PROPERTY_VALUE]);"
+    ],
+    "description": "Битрикс: обновить свойство элемента"
+  },
+  "rip": {
+    "prefix": "rip",
+    "body": [
+      "if (",
+      "\t\\$_SERVER['REMOTE_ADDR'] == '127.0.0.1'",
+      "\t|| (isset(\\$_SERVER['HTTP_X_REAL_IP']) && \\$_SERVER['HTTP_X_REAL_IP'] == '127.0.0.1')",
+      "\t|| (isset(\\$_SERVER['HTTP_X_FORWARDED_FOR']) && \\$_SERVER['HTTP_X_FORWARDED_FOR'] == '127.0.0.1')",
+      ") {",
+      "\t$0",
+      "\tdie();",
+      "}"
+    ],
+    "description": "Отладка только для своего IP"
+  }
+}

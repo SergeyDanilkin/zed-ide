@@ -1,272 +1,379 @@
 # zed-ide
 
-#Plugins
+Мои настройки редактора [Zed](https://zed.dev) для PHP-разработки под Manjaro Linux: 1С-Битрикс, Laravel и фронтенд.
 
-- HTML
-- SQL
-- Git Firefly
-- PHP
-- SCSS & Sass
-- XML
-- LOG
-- Emmet
-- env
-- Tailwind Syntax
-- Blade
-- JSON5
-- HTML Snippets
-- JavaScript Snippets
-- PHP Snippets
-- Laravel
-- Catppuccin
-- Catppuccin Icons
-- Prisma #
+Проверено на Zed 1.32.0 и PHP 8.5, декабрь 2026.
 
-Pint
+| Файл | Назначение |
+| --- | --- |
+| `README.md` | Плагины, глобальные настройки, шпаргалка |
+| `bitrix.json` | Шаблон `.zed/settings.json` для проектов на 1С-Битрикс |
+| `laravel.json` | Шаблон `.zed/settings.json` для проектов на Laravel |
+| `tasks/laravel.json` | Шаблон `.zed/tasks.json` для Laravel |
+| `debug.json` | Шаблон `.zed/debug.json` для отладки PHP |
+| `keymap.json` | Свои хоткеи |
+| `snippets/php.json` | Свои сниппеты для PHP |
+
+- [Быстрый старт](#быстрый-старт)
+- [Плагины](#плагины)
+- [Форматтеры](#форматтеры)
+- [Глобальные настройки](#глобальные-настройки)
+- [Настройки проектов](#настройки-проектов)
+- [Что можно изменить](#что-можно-изменить)
+- [Шпаргалка](#шпаргалка)
+
+## Быстрый старт
+
+1. Установить [плагины](#плагины) и [форматтеры](#форматтеры).
+2. Перенести [глобальные настройки](#глобальные-настройки) в `~/.config/zed/settings.json`.
+3. Скопировать шаблон в проект:
+
+```bash
+mkdir -p .zed
+cp ~/projects/zed-ide/bitrix.json .zed/settings.json    # 1С-Битрикс
+cp ~/projects/zed-ide/laravel.json .zed/settings.json   # Laravel
+
+# По желанию
+cp ~/projects/zed-ide/tasks/laravel.json .zed/tasks.json
+cp ~/projects/zed-ide/debug.json .zed/debug.json
+```
+
+Если такой файл в `.zed` уже есть, команда `cp` его перезапишет.
+
+## Плагины
+
+| Группа | Плагины |
+| --- | --- |
+| PHP | PHP, PHP Snippets, Laravel, Blade |
+| Вёрстка | HTML, HTML Snippets, Emmet, SCSS, Tailwind Theme |
+| JavaScript | JavaScript Snippets |
+| Данные и конфиги | SQL, Prisma, XML, JSON5, env, LOG |
+| Git | Git Firefly |
+| Орфография | Codebook |
+| Оформление | Catppuccin, Catppuccin Icons, GitHub Theme |
+
+## Форматтеры
+
+### PHP: Pint
+
+В Laravel-проектах используется версия из `vendor/bin/pint`, глобальная нужна для остального:
+
+```bash
 composer global require laravel/pint
-composer global config bin-dir --absolute  # путь к папке 
-nano ~/.zshrc
-export PATH="$HOME/.config/composer/vendor/bin:$PATH"  # в конец
-source ~/.zshrc
-nano ~/.bashrc
+composer global config bin-dir --absolute   # путь к папке с бинарниками
+```
+
+Добавить в конец `~/.zshrc` и `~/.bashrc`, затем перезапустить терминал:
+
+```bash
 export PATH="$HOME/.config/composer/vendor/bin:$PATH"
-source ~/.bashrc
+```
 
-# Settings
+Zed передаёт код форматтеру через stdin и забирает результат из stdout. Поэтому Pint нужно вызывать с `--stdin-filename={buffer_path}`. Вариант `--quiet {buffer_path}` правит файл на диске и ничего не выводит.
+
+### Blade: blade-formatter
+
+```bash
+npm install -g blade-formatter
+```
+
+## Глобальные настройки
+
+`~/.config/zed/settings.json`. Здесь нет личных данных: ключей, SSH-подключений и разрешений агента.
+
+```jsonc
 {
-    "cli_default_open_behavior": "existing_window",
-    "icon_theme": "Catppuccin Latte",
-    "theme": "Catppuccin Latte - No Italics",
+    // Агенты
+    "agent_servers": {
+        "claude-acp": { "type": "registry" },
+        "opencode": { "type": "registry" },
+    },
+    "agent": {
+        "default_profile": "write",
+        "single_file_review": true,
+        "tool_permissions": { "default": "confirm" },
+    },
+    "private_files": ["**/.env*", "**/.settings.php", "**/dbconn.php", "**/*.pem", "**/*.key"],
+    "telemetry": {
+        "diagnostics": false,
+        "metrics": false,
+    },
 
-    "vim_mode": true,
-    "relative_line_numbers": "enabled",
-    "buffer_font_family": ".ZedMono",
+    // Внешний вид
+    "theme": "Catppuccin Frappé",
+    "buffer_font_family": "JetBrains Mono",
+    "buffer_font_weight": 450,
+    "buffer_font_features": { "calt": true, "liga": true },
     "buffer_font_size": 16,
+    "buffer_line_height": { "custom": 1.35 },
     "ui_font_size": 15,
-    "show_whitespaces": "all",
-    "wrap_guides": [80, 100, 120],
+    "cursor_blink": true,
+    "cursor_shape": "bar",
+    "show_whitespaces": "selection",
+    "indent_guides": { "enabled": true, "coloring": "indent_aware" },
+    "wrap_guides": [120],
+    "show_wrap_guides": true,
+    "scrollbar": { "show": "auto" },
+    "toolbar": { "breadcrumbs": true },
+    "tabs": {
+        "file_icons": true,
+        "git_status": true,
+        "close_position": "right",
+    },
+
+    // Поведение
+    "cli_default_open_behavior": "existing_window",
+    "when_closing_with_no_tabs": "keep_window_open",
+    "vim_mode": false,
+    "relative_line_numbers": "disabled",
+    "scroll_beyond_last_line": "one_page",
+    "inlay_hints": { "enabled": true },
+    "git": {
+        "inline_blame": { "enabled": true, "delay_ms": 600 },
+    },
+    "file_finder": { "modal_max_width": "large" },
+
+    // Редактирование и сохранение
+    "tab_size": 4,
+    "hard_tabs": false,
     "preferred_line_length": 120,
     "soft_wrap": "none",
-    "show_wrap_guides": true,
-
+    "autosave": "on_focus_change",
+    "format_on_save": "on",
     "remove_trailing_whitespace_on_save": true,
     "ensure_final_newline_on_save": true,
 
-    "tab_size": 4,
-    "hard_tabs": false,
-
-    "autosave": "on_focus_change",
-
-    "format_on_save": "on",
-
-    "cursor_blink": true,
-    "cursor_shape": "bar",
-    "scroll_beyond_last_line": "one_page",
-
-    "scrollbar": {
-        "show": "auto",
-    },
-
-    "toolbar": {
-        "breadcrumbs": true,
-    },
-
+    // Панели
     "terminal": {
         "font_size": 14,
         "working_directory": "current_project_directory",
     },
-
     "project_panel": {
         "dock": "left",
+        "auto_fold_dirs": true,
+        "git_status": true,
     },
-
-    "outline_panel": {
-        "dock": "right",
-    },
+    "outline_panel": { "dock": "right" },
 
     "languages": {
         "PHP": {
-            "language_servers": ["intelephense", "!phpactor"],
+            "language_servers": ["intelephense", "!phpantom", "!phpactor", "!devsense"],
+            "colorize_brackets": true,
+            "tab_size": 4,
+            "format_on_save": "on",
+        },
+        "Blade": {
             "tab_size": 4,
             "format_on_save": "on",
             "formatter": {
                 "external": {
-                    "command": "./vendor/bin/pint",
-                    "arguments": ["--quiet", "{buffer_path}"],
+                    "command": "blade-formatter",
+                    "arguments": ["--stdin", "--indent-size", "4"],
                 },
             },
         },
-
-        "Blade": {
-            "tab_size": 4,
-            "format_on_save": "on",
-        },
-
         "HTML": {
             "tab_size": 2,
             "format_on_save": "on",
             "language_servers": ["tailwindcss-language-server", "html-language-server"],
         },
-
-        "CSS": {
-            "tab_size": 2,
-        },
-
-        "SCSS": {
-            "tab_size": 2,
-        },
-
-        "JavaScript": {
-            "tab_size": 2,
-            "format_on_save": "on",
-        },
-
-        "TypeScript": {
-            "tab_size": 2,
-            "format_on_save": "on",
-        },
-
-        "JSON": {
-            "tab_size": 2,
-        },
-
-        "SQL": {
-            "tab_size": 4,
-        },
+        "CSS": { "tab_size": 2 },
+        "SCSS": { "tab_size": 2 },
+        "JavaScript": { "tab_size": 2, "format_on_save": "on" },
+        "TypeScript": { "tab_size": 2, "format_on_save": "on" },
+        "JSON": { "tab_size": 2 },
+        "SQL": { "tab_size": 4 },
     },
+
     "lsp": {
         "intelephense": {
             "initialization_options": {
-                "licenceKey": "",
-                "storagePath": "~/.cache/intelephense",
+                "licenceKey": "", // свой ключ, в репозиторий не добавлять
+                "storagePath": "/home/ваш_юзер/.cache/intelephense",
                 "clearCache": false,
             },
             "settings": {
+                "format": { "enable": true, "braces": "psr12" },
                 "files": {
                     "maxSize": 10000000,
-                    "files": {
-                        "maxSize": 5000000,
-                    },
-                    "associations": ["**/*.php", "**/*.php.default", "**/.description.php", "**/.parameters.php"],
+                    "associations": ["**/*.php"],
                     "exclude": [
                         "**/.git/**",
+                        "**/.svn/**",
+                        "**/.hg/**",
+                        "**/CVS/**",
+                        "**/.DS_Store/**",
                         "**/node_modules/**",
-                        "**/vendor/**",
-                        "**/bitrix/cache/**",
-                        "**/bitrix/managed_cache/**",
-                        "**/bitrix/stack_cache/**",
-                        "**/bitrix/backup/**",
-                        "**/upload/**",
                     ],
                 },
-                // Глобальное подключение ядра Битрикса для всех ваших проектов
                 "environment": {
-                    "includePaths": [
-                        "/Users/ваш_юзер/Dev/bitrix_source/bitrix/modules/", // Укажите ваш абсолютный путь к ядру
-                    ],
-                },
-                "diagnostics": {
-                    "undefinedSymbols": false,
-                    "undefinedFunctions": false,
-                    "undefinedConstants": false,
-                    "undefinedTypes": false,
+                    "phpVersion": "8.3.0",
+                    "includePaths": [],
                 },
             },
         },
     },
 
-    "language_models": {
-        "ollama": {
-            "api_url": "http://127.0.0.1:11434",
-            "available_models": [
-                {
-                    "name": "qwen3-coder",
-                    "max_tokens": 8192,
-                },
-            ],
-        },
-    },
+    "file_scan_exclusions": [
+        "**/.git",
+        "**/.svn",
+        "**/.hg",
+        "**/CVS",
+        "**/.DS_Store",
+        "**/Thumbs.db",
+        "**/node_modules",
+        "**/.next",
+        "**/dist",
+        "**/build",
+        "**/target",
+        "**/.venv",
+        "**/venv",
+    ],
 }
+```
 
+Свои хоткеи лежат в `keymap.json`, сниппеты — в `snippets/php.json`. Их место: `~/.config/zed/keymap.json` и `~/.config/zed/snippets/php.json`.
 
+| Сниппет | Что вставляет |
+| --- | --- |
+| `b_eob` | Выборка элементов инфоблока с полями и свойствами |
+| `b_prolog` | Подключение ядра Битрикса без шаблона |
+| `b_setproperty` | Обновление свойства элемента |
+| `rip` | Блок с `die()` только для своего IP. Вместо `127.0.0.1` подставить свой |
+| `printr` | `print_r` в теге `<pre>` |
+| `<?`, `<?=` | Теги PHP |
 
-================================================================================
-          ШПАРГАЛКА ПО ZED + VIM + OLLAMA (ДЛЯ MANJARO LINUX / KDE PLASMA)
-================================================================================
+## Настройки проектов
 
-1. ПОИСК КОДА И НАВИГАЦИЯ ПО ПРОЕКТУ
---------------------------------------------------------------------------------
-Хоткей в Manjaro   | Действие
---------------------------------------------------------------------------------
-Ctrl + P           | Поиск файла по имени (Fuzzy finder)
-Ctrl + Shift + F   | Глобальный поиск текста по всему проекту
-Ctrl + F           | Поиск текста в текущем файле
-/текст             | (В Vim) Поиск текста вперед по файлу
-?текст             | (В Vim) Поиск текста назад по файлу
-n / N              | (В Vim) Следующее / Предыдущее совпадение текста
-Ctrl + Shift + O   | Переход к методу, функции или классу в файле (Outline)
-Ctrl + B           | Показать / скрыть левую панель дерева файлов проекта
-| F12 | Перейти к определению |
-| Alt + ← | Назад |
-| Alt + → | Вперед |
---------------------------------------------------------------------------------
+Настройки из `.zed/settings.json` действуют поверх глобальных. Две особенности:
 
-2. ПЕРЕМЕЩЕНИЕ ПО КОДУ И ВКЛАДКАМ (NORMAL MODE В VIM)
---------------------------------------------------------------------------------
-Команда            | Направление / Действие
---------------------------------------------------------------------------------
-h / j / k / l      | Влево / Вниз / Вверх / Вправо
-w / b              | На одно слово вперед / На одно слово назад
-e                  | Переместить курсор в конец текущего слова
-0 (ноль) / $       | Прыгнуть в самое начало строки / В самый конец строки
-gg / G             | Переход в начало файла / Переход в конец файла
-Ctrl + d / Ctrl + u| Прокрутка экрана на полстраницы Вниз / Вверх
-%                  | Прыгнуть к парной скобке (круглые, фигурные, квадратные)
-gt / gT            | Переключение на следующую / предыдущую вкладку (Tab)
-| * | Найти слово под курсором |
-| # | Найти слово назад |
-| fX | До символа X |
-| tX | Перед символом X |
-| ; | Повтор f/t |
-| , | Повтор в обратную сторону |
---------------------------------------------------------------------------------
+- Списки вроде `file_scan_exclusions` заменяют глобальные целиком, а не дополняют их.
+- `format_on_save` внутри `languages` приоритетнее общего значения. Чтобы отключить форматирование в проекте, его нужно выключить для каждого языка.
 
-3. ПРАВКА КОДА И ТЕКСТОВЫЕ ОБЪЕКТЫ (VIM-МАГИЯ ДЛЯ HTML/PHP/BLADE)
---------------------------------------------------------------------------------
-Команда            | Результат выполнения (нажимать в Normal режиме после Esc)
---------------------------------------------------------------------------------
-u / Ctrl + r       | Отмена действия (Undo) / Повтор отмененного действия (Redo)
-dd / yy            | Удалить (вырезать) строку / Скопировать строку в буфер
-p / P              | Вставить из буфера после курсора / Перед курсором
-o / O              | Новая строка Снизу + режим ввода / Сверху + режим ввода
-diw / ciw          | Удалить слово под курсором / Изменить слово под курсором
-di" / ci"          | Удалить всё внутри кавычек "" / Изменить всё внутри ""
-di' / ci'          | Удалить всё внутри кавычек '' / Изменить всё внутри ''
-da" / ca"          | Удалить текст вместе с кавычками "" / Изменить вместе с ""
-cit                | Изменить контент внутри HTML/Blade тега (очистить и писать)
-dat                | Удалить HTML/Blade тег целиком вместе с его содержимым
-yi" / yit          | Скопировать текст внутри кавычек / Скопировать текст внутри тега
-| >> | Увеличить отступ |
-| << | Уменьшить отступ |
-| == | Автоотступ строки |
-| =ap | Форматировать абзац |
---------------------------------------------------------------------------------
+### 1С-Битрикс (`bitrix.json`)
 
-4. ВСТРОЕННЫЙ ТЕРМИНАЛ ZED
---------------------------------------------------------------------------------
-Хоткей в Manjaro   | Действие
---------------------------------------------------------------------------------
-Ctrl + `           | Открыть / скрыть встроенный терминал
-Ctrl + Shift + T   | Открыть новую вкладку терминала в нижней панели
-| Ctrl + Shift + C | Копировать |
-| Ctrl + Shift + V | Вставить |
---------------------------------------------------------------------------------
+- Форматирование при сохранении выключено, чтобы правки в старом коде не засоряли диффы.
+- Отступы в PHP и JavaScript — табы.
+- Ядро лежит в самом проекте и индексируется, поэтому работают подсказки по `CIBlockElement` и `Bitrix\Main\*`. Отдельная копия ядра и `includePaths` не нужны.
+- Из индекса исключены кеш, `upload`, языковые файлы и дистрибутивы модулей.
+- `dbconn.php`, `.settings.php` и `license_key.php` помечены как приватные.
 
-5. ВЫЗОВ ИИ-АГЕНТА (OLLAMA / QWEN3-CODER)
---------------------------------------------------------------------------------
-Хоткей в Manjaro   | Действие
---------------------------------------------------------------------------------
-Ctrl + Alt + B     | Открыть / закрыть правую панель ИИ-чата (Assistant)
-Ctrl + Enter       | Инлайн-генерация кода прямо в файле на месте курсора
-                   | (Или отправка выделенного участка кода в контекст чата)
-================================================================================
+Под проект меняется `phpVersion`: в шаблоне 8.5, это версия локального PHP. Если на сервере версия ниже, лучше указать серверную.
+
+### Laravel (`laravel.json`)
+
+- PHP форматируется через Pint из `vendor/bin`.
+- Подключён MCP-сервер Laravel Boost, чтобы агент видел структуру приложения. Нужен пакет `laravel/boost`.
+- `vendor` и `storage` скрыты из дерева и поиска, при этом `vendor` индексируется для подсказок.
+- `phpVersion` — минимальная версия из `composer.json`.
+
+### Фронтенд
+
+Отдельного шаблона нет. Если папку сборки нужно видеть в дереве, скопируйте в проект глобальный список `file_scan_exclusions` без `**/dist`.
+
+### Задачи
+
+Файл `.zed/tasks.json`, запуск через `Alt + Shift + T`. В шаблоне для Laravel есть тесты, `composer dev`, Pint и сборка. Имена скриптов сверьте с `package.json` и `composer.json` проекта.
+
+В задачах Laravel Xdebug отключён, чтобы он не замедлял команды.
+
+### Отладка PHP
+
+1. Нужен Xdebug с `xdebug.mode=debug`, `xdebug.start_with_request=yes` и портом 9003.
+2. Поставить точку останова и запустить в Zed отладку «PHP: слушать Xdebug».
+3. Открыть страницу сайта в браузере.
+
+## Что можно изменить
+
+- [ ] **Подключить рабочие файлы симлинками** из репозитория в `~/.config/zed`, чтобы не копировать хоткеи и сниппеты вручную.
+
+## Шпаргалка
+
+Стандартная раскладка Zed для Linux. Свои хоткеи отмечены звёздочкой.
+
+### Поиск и навигация
+
+| Хоткей | Действие |
+| --- | --- |
+| `Ctrl + P` | Найти файл по имени |
+| `Ctrl + Shift + P` | Палитра команд |
+| `Ctrl + F` | Поиск в текущем файле |
+| `Ctrl + Shift + F` | Поиск по всему проекту |
+| `Ctrl + T` | Поиск символа по проекту |
+| `Ctrl + Shift + O` | Переход к методу или классу в файле |
+| `F12` | Перейти к определению |
+| `Shift + F12` | Перейти к реализации |
+| `Alt + Shift + F12` | Найти все использования |
+| `Ctrl + Alt + -` | Назад |
+| `Ctrl + Alt + _` | Вперёд |
+
+### Код
+
+| Хоткей | Действие |
+| --- | --- |
+| `Ctrl + D` \* | Дублировать строку |
+| `F2` | Переименовать символ |
+| `Ctrl + .` | Быстрые исправления |
+| `Ctrl + Shift + I` | Форматировать файл |
+| `Ctrl + Shift + M` | Список ошибок проекта |
+
+### Панели и терминал
+
+| Хоткей | Действие |
+| --- | --- |
+| `Ctrl + B` | Левая панель |
+| `Ctrl + Alt + B` | Правая панель |
+| `Ctrl + Shift + E` | Дерево файлов |
+| `Ctrl + Shift + G` | Панель Git |
+| `` Ctrl + ` `` | Открыть или скрыть терминал |
+| `Ctrl + ~` | Новый терминал |
+| `Ctrl + Shift + T` | Вернуть закрытую вкладку |
+| `Alt + Shift + T` | Запустить задачу |
+| `Ctrl + Shift + C` / `Ctrl + Shift + V` | Копировать / вставить в терминале |
+
+### ИИ-агент
+
+| Хоткей | Действие |
+| --- | --- |
+| `Ctrl + ?` | Перейти в панель агента |
+| `Ctrl + N` | Новый диалог (в панели агента) |
+| `Ctrl + Enter` | Генерация кода на месте курсора |
+
+### Vim
+
+Сейчас режим выключен. Включается настройкой `"vim_mode": true`. Команды нажимаются в Normal mode, после `Esc`.
+
+Свой хоткей `Ctrl + D` может перекрыть прокрутку на полстраницы.
+
+<details>
+<summary>Команды Vim</summary>
+
+| Команда | Действие |
+| --- | --- |
+| `h` `j` `k` `l` | Влево, вниз, вверх, вправо |
+| `w` / `b` / `e` | Слово вперёд / слово назад / конец слова |
+| `0` / `$` | Начало / конец строки |
+| `gg` / `G` | Начало / конец файла |
+| `Ctrl + d` / `Ctrl + u` | Полстраницы вниз / вверх |
+| `%` | Парная скобка |
+| `gt` / `gT` | Следующая / предыдущая вкладка |
+| `/текст` / `?текст` | Поиск вперёд / назад |
+| `n` / `N` | Следующее / предыдущее совпадение |
+| `*` / `#` | Слово под курсором вперёд / назад |
+| `fX` / `tX` | До символа X / перед символом X |
+| `;` / `,` | Повторить `f`/`t` / в обратную сторону |
+| `u` / `Ctrl + r` | Отменить / повторить |
+| `dd` / `yy` | Вырезать / скопировать строку |
+| `p` / `P` | Вставить после / перед курсором |
+| `o` / `O` | Новая строка снизу / сверху |
+| `diw` / `ciw` | Удалить / изменить слово |
+| `di"` / `ci"` | Удалить / изменить текст в кавычках |
+| `da"` / `ca"` | То же вместе с кавычками |
+| `di'` / `ci'` | Удалить / изменить текст в одинарных кавычках |
+| `cit` | Изменить содержимое тега |
+| `dat` | Удалить тег целиком |
+| `yi"` / `yit` | Скопировать текст в кавычках / внутри тега |
+| `>>` / `<<` | Увеличить / уменьшить отступ |
+| `==` / `=ap` | Выровнять строку / абзац |
+
+</details>

@@ -1,0 +1,28 @@
+// Шаблон .zed/tasks.json для проекта на Laravel. Запуск: Alt + Shift + T
+[
+    {
+        "label": "Laravel: все тесты",
+        "command": "php artisan test",
+        "env": { "XDEBUG_MODE": "off" },
+    },
+    {
+        "label": "Laravel: тесты текущего файла",
+        "command": "php",
+        "args": ["artisan", "test", "$ZED_RELATIVE_FILE"],
+        "env": { "XDEBUG_MODE": "off" },
+    },
+    {
+        "label": "Laravel: сервер, очередь, логи и Vite",
+        "command": "composer dev",
+        "env": { "XDEBUG_MODE": "off" },
+    },
+    {
+        "label": "Pint: файлы с незакоммиченными изменениями",
+        "command": "./vendor/bin/pint --dirty",
+        "env": { "XDEBUG_MODE": "off" },
+    },
+    {
+        "label": "Vite: сборка",
+        "command": "npm run build",
+    },
+]
