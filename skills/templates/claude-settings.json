@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__claude_ai_Worksection__whoami",
+      "mcp__claude_ai_Worksection__get_task",
+      "mcp__claude_ai_Worksection__get_comments",
+      "mcp__claude_ai_Worksection__search_tasks",
+      "mcp__claude_ai_Worksection__list_my_tasks"
+    ],
+    "ask": [
+      "mcp__claude_ai_Worksection__add_comment",
+      "mcp__claude_ai_Worksection__upload_file",
+      "mcp__claude_ai_Worksection__create_task",
+      "mcp__claude_ai_Worksection__update_task",
+      "mcp__claude_ai_Worksection__complete_task",
+      "mcp__claude_ai_Worksection__reopen_task"
+    ]
+  }
+}

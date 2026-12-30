@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | `common` | [task-flow](common/task-flow/SKILL.md) | Разобрать задачу, проверить перед сдачей, написать отчёт |
 | `common` | [gitlab-flow](common/gitlab-flow/SKILL.md) | Ветки, коммиты, merge request, правки с боевого сервера |
+| `common` | [ws-report](common/ws-report/SKILL.md) | Написать в задачу Worksection, что сделано, со ссылкой на MR |
 | `common` | [php-review](common/php-review/SKILL.md) | Проверить код перед слиянием |
 | `common` | [change-review](common/change-review/SKILL.md) | Понять, что изменилось в проекте и чем это грозит |
 | `bitrix` | [bitrix-check](bitrix/bitrix-check/SKILL.md) | Проверить правку на локальной копии, сбросить кеш, снять скриншоты |
@@ -47,6 +48,20 @@
 mkdir -p .gitlab/merge_request_templates
 cp ~/projects/zed-ide/skills/common/gitlab-flow/merge_request.md .gitlab/merge_request_templates/Default.md
 ```
+
+## Отчёт в Worksection
+
+```text
+/ws-report 5680711                 # номер задачи
+/ws-report                         # номер из имени ветки
+/ws-report 5680711 <ссылка на MR>
+```
+
+Агент читает задачу, собирает сделанное из коммитов, находит MR и показывает черновик: коротко суть, ссылка на страницу dev-сайта, ссылка на MR и скриншот, если изменился внешний вид. Публикует только после согласия.
+
+Адрес dev-сайта берётся из `AGENTS.md` проекта. Если его там нет, агент спросит.
+
+Комментарий уходит от имени того, под кем подключён Worksection. Права для Claude Code — в [claude-settings.json](templates/claude-settings.json): чтение без вопросов, комментарии и изменение задач с подтверждением. Блок нужно добавить в `~/.claude/settings.json`.
 
 ## Регламент проекта
 
