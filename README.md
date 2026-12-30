@@ -31,12 +31,12 @@
 
 ```bash
 mkdir -p .zed
-cp ~/tools/zed-ide/bitrix.json .zed/settings.json    # 1С-Битрикс
-cp ~/tools/zed-ide/laravel.json .zed/settings.json   # Laravel
+cp ~/Tools/zed-ide/bitrix.json .zed/settings.json    # 1С-Битрикс
+cp ~/Tools/zed-ide/laravel.json .zed/settings.json   # Laravel
 
 # По желанию
-cp ~/tools/zed-ide/tasks/laravel.json .zed/tasks.json
-cp ~/tools/zed-ide/debug.json .zed/debug.json
+cp ~/Tools/zed-ide/tasks/laravel.json .zed/tasks.json
+cp ~/Tools/zed-ide/debug.json .zed/debug.json
 ```
 
 Если такой файл в `.zed` уже есть, команда `cp` его перезапишет.
