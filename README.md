@@ -13,7 +13,8 @@
 | `debug.json` | Шаблон `.zed/debug.json` для отладки PHP |
 | `keymap.json` | Свои хоткеи |
 | `snippets/snippets.json` | Свои сниппеты для всех типов файлов |
-| [`skills/`](skills/README.md) | Скилы для ИИ-агентов |
+
+Скилы для ИИ-агентов — в отдельном репозитории [ai-skills](https://github.com/SergeyDanilkin/ai-skills).
 
 - [Быстрый старт](#быстрый-старт)
 - [Плагины](#плагины)
@@ -30,12 +31,12 @@
 
 ```bash
 mkdir -p .zed
-cp ~/projects/zed-ide/bitrix.json .zed/settings.json    # 1С-Битрикс
-cp ~/projects/zed-ide/laravel.json .zed/settings.json   # Laravel
+cp ~/tools/zed-ide/bitrix.json .zed/settings.json    # 1С-Битрикс
+cp ~/tools/zed-ide/laravel.json .zed/settings.json   # Laravel
 
 # По желанию
-cp ~/projects/zed-ide/tasks/laravel.json .zed/tasks.json
-cp ~/projects/zed-ide/debug.json .zed/debug.json
+cp ~/tools/zed-ide/tasks/laravel.json .zed/tasks.json
+cp ~/tools/zed-ide/debug.json .zed/debug.json
 ```
 
 Если такой файл в `.zed` уже есть, команда `cp` его перезапишет.
