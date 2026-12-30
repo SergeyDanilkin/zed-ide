@@ -4,13 +4,14 @@
 #   link.sh laravel [папка проекта]   common + laravel
 #   link.sh off     [папка проекта]   убрать симлинки
 # Без папки берётся текущая. Меняются только симлинки, ведущие в эту папку skills.
+# В .git/hooks добавляются проверки перед коммитом и отправкой, чужие хуки не трогаем.
 set -eu
 SKILLS=$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)
 stack=${1:-}
 case $stack in
 	bitrix | laravel) groups=(common "$stack") ;;
 	off) groups=() ;;
-	*) sed -n '2,6s/^# \{0,1\}//p' "${BASH_SOURCE[0]}"; exit 2 ;;
+	*) sed -n '2,7s/^# \{0,1\}//p' "${BASH_SOURCE[0]}"; exit 2 ;;
 esac
 project=$(cd "${2:-.}" && pwd)
 
@@ -52,3 +53,20 @@ for target in .claude/skills .agents/skills; do
 		done
 	done
 done
+
+# Хуки: отладка и секреты перед коммитом, имя ветки перед отправкой
+if [ -n "$exclude" ]; then
+	hooks=$(cd "$project" && realpath -m "$(git rev-parse --git-path hooks)")
+	for hook in "$SKILLS"/common/gitlab-flow/hooks/*; do
+		link=$hooks/$(basename "$hook")
+		if [ -L "$link" ] && [[ $(readlink "$link") == "$SKILLS"/* ]]; then rm "$link"; fi
+		[ "$stack" = off ] && continue
+		if [ -n "$(git -C "$project" config core.hooksPath)" ] || [ -e "$link" ] || [ -L "$link" ]; then
+			echo "пропущен хук $(basename "$hook"): в проекте есть свои"
+			continue
+		fi
+		mkdir -p "$hooks"
+		ln -s "$hook" "$link"
+		echo "подключён хук $(basename "$hook")"
+	done
+fi

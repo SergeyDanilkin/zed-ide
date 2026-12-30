@@ -6,15 +6,29 @@
 | --- | --- | --- |
 | `common` | [task-flow](common/task-flow/SKILL.md) | Разобрать задачу, проверить перед сдачей, написать отчёт |
 | `common` | [gitlab-flow](common/gitlab-flow/SKILL.md) | Ветки, коммиты, merge request, правки с боевого сервера |
+| `common` | [ws-start](common/ws-start/SKILL.md) | Начать задачу Worksection: разобрать, задать вопросы, создать ветку |
+| `common` | [mr](common/mr/SKILL.md) | Проверить ветку, отправить и создать MR с описанием |
 | `common` | [ws-report](common/ws-report/SKILL.md) | Написать в задачу Worksection, что сделано, со ссылкой на MR |
 | `common` | [php-review](common/php-review/SKILL.md) | Проверить код перед слиянием |
 | `common` | [change-review](common/change-review/SKILL.md) | Понять, что изменилось в проекте и чем это грозит |
-| `bitrix` | [bitrix-check](bitrix/bitrix-check/SKILL.md) | Проверить правку на локальной копии, сбросить кеш, снять скриншоты |
+| `common` | [screenshot](common/screenshot/SKILL.md) | Снять страницу в мобильной и десктопной ширине |
+| `bitrix` | [bitrix-check](bitrix/bitrix-check/SKILL.md) | Проверить правку на локальной копии, сбросить кеш |
 | `bitrix` | [bitrix-template](bitrix/bitrix-template/SKILL.md) | Найти действующий шаблон компонента и поправить его |
 | `bitrix` | [bitrix-review](bitrix/bitrix-review/SKILL.md) | Список проверок для Битрикса, дополняет `php-review` |
+| `laravel` | [laravel-check](laravel/laravel-check/SKILL.md) | Проверить правку: Pint, тесты, миграции, страницы, лог |
 | `laravel` | [laravel-ddd](laravel/laravel-ddd/SKILL.md) | Куда положить код: домены, Actions, DTO, MoonShine |
 | `laravel` | [laravel-strict](laravel/laravel-strict/SKILL.md) | Строгие типы и строгий режим моделей |
 | `laravel` | [laravel-review](laravel/laravel-review/SKILL.md) | Список проверок для Laravel, дополняет `php-review` |
+
+## Путь задачи
+
+```text
+/ws-start 5680711     разобрать задачу и создать ветку
+/mr                   проверить, отправить ветку, создать MR
+/ws-report            написать в задачу, что сделано
+```
+
+Отправка ветки, создание MR и комментарий — только после вашего согласия.
 
 ## Подключение
 
@@ -27,6 +41,20 @@
 Скрипт создаёт симлинки в `.claude/skills` (Claude Code) и `.agents/skills` (OpenCode) внутри проекта. Скилы самого проекта он не трогает, а при совпадении имён оставляет их. Симлинки скрыты от git через `.git/info/exclude`.
 
 После добавления нового скила запустите скрипт ещё раз. Правки в существующих скилах видны сразу.
+
+## Хуки
+
+`link.sh` добавляет в `.git/hooks` две проверки. Они действуют только на этом компьютере, и для вас, и для агента. Если в проекте есть свои хуки, скрипт их не трогает.
+
+| Хук | Что останавливает |
+| --- | --- |
+| `pre-commit` | Отладку (`dd`, `dump`, `var_dump`, `print_r`, `console.log`), пароли и ключи, файлы `.env`, `dbconn.php`, дампы |
+| `pre-push` | Новую ветку с именем не по стандарту. Уже отправленные ветки не трогает |
+
+- Смотрятся только добавленные строки, старый код не мешает.
+- Нужную строку можно пометить комментарием `hook:ignore`.
+- Обойти проверку: `git commit --no-verify`, `git push --no-verify`.
+- Проверить всю ветку: `skills/common/gitlab-flow/hooks/pre-commit origin/main`.
 
 ## Стандарт веток и MR
 
